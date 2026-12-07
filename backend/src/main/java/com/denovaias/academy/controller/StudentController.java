@@ -16,6 +16,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -65,7 +66,7 @@ public class StudentController {
 
         if (req.enrolledCourses() != null && !req.enrolledCourses().isEmpty()) {
             List<Course> courses = courseRepository.findAllById(req.enrolledCourses());
-            user.setEnrolledCourses(courses);
+            user.setEnrolledCourses(new LinkedHashSet<>(courses));
         }
 
         User saved = userRepository.save(user);
@@ -89,7 +90,7 @@ public class StudentController {
         }
         if (req.enrolledCourses() != null) {
             List<Course> courses = courseRepository.findAllById(req.enrolledCourses());
-            user.setEnrolledCourses(courses);
+            user.setEnrolledCourses(new LinkedHashSet<>(courses));
         }
 
         User updated = userRepository.save(user);

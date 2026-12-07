@@ -16,6 +16,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -79,7 +80,7 @@ public class AuthController {
                 ? request.targetYear().trim()
                 : "2027"
         );
-        user.setEnrolledCourses(defaultCourses);
+        user.setEnrolledCourses(new LinkedHashSet<>(defaultCourses));
 
         User saved = userRepository.save(user);
         return ResponseEntity.status(HttpStatus.CREATED).body(Map.of(

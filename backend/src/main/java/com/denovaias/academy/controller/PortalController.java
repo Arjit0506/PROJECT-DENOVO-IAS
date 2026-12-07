@@ -14,6 +14,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.server.ResponseStatusException;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Map;
 
@@ -106,7 +107,7 @@ public class PortalController {
         User user = userRepository.findById(currentUser.getId())
             .orElseThrow(() -> new ResponseStatusException(HttpStatus.NOT_FOUND, "User not found"));
 
-        List<Course> enrolled = user.getEnrolledCourses();
+        List<Course> enrolled = new ArrayList<>(user.getEnrolledCourses());
         if (enrolled.isEmpty()) {
             enrolled = courseRepository.findAllByOrderByFeaturedDescCreatedAtAsc()
                 .stream()

@@ -7,6 +7,7 @@ import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 import org.springframework.transaction.annotation.Transactional;
 
+import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Map;
 
@@ -211,7 +212,7 @@ public class SeedService {
             student.setPhone("+91 98765 43210");
             student.setTargetYear("2028");
             student.setBio("Target 2028 — GS + Essay + History Optional");
-            student.setEnrolledCourses(courses.stream().limit(2).toList());
+            student.setEnrolledCourses(new LinkedHashSet<>(courses.stream().limit(2).toList()));
             userRepository.save(student);
         }
 
