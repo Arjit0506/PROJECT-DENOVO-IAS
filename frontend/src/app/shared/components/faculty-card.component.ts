@@ -13,7 +13,7 @@ import { FacultyMember } from '../../core/models/academy.models';
           [src]="member.imageUrl"
           [alt]="member.name"
           loading="lazy"
-          class="h-full w-full object-cover object-top transition-transform duration-500 group-hover:scale-105"
+          class="h-full w-full object-cover object-[center_22%] transition-transform duration-500 group-hover:scale-105"
         />
         <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/20 to-transparent"></div>
         <div class="absolute bottom-3.5 left-4 right-4">
