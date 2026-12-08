@@ -18,6 +18,7 @@ import { ContactFormComponent } from '../../../shared/components/contact-form.co
 @Component({
   selector: 'app-home',
   standalone: true,
+  styleUrl: './home.component.juice.css',
   imports: [
     RouterLink,
     CourseCardComponent,
@@ -27,131 +28,49 @@ import { ContactFormComponent } from '../../../shared/components/contact-form.co
     ContactFormComponent,
   ],
   template: `
-    <!-- 1. Editorial Architectural Hero -->
-    <section class="relative overflow-hidden navy-hero-gradient text-white">
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-0 architectural-grid opacity-70"
-      ></div>
-      <div
-        aria-hidden="true"
-        class="pointer-events-none absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-navy-950/60 to-transparent"
-      ></div>
-
-      <div class="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 py-16 lg:py-24">
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
-          <!-- Left Copy -->
-          <div class="lg:col-span-7 space-y-6 animate-fade-up">
-            <div class="pill-dark">
-              <span class="h-1.5 w-1.5 rounded-full bg-teal-400"></span>
-              <span>{{ info.tagline }}</span>
-              <span class="text-white/30">&bull;</span>
-              <span class="text-white">Old Rajender Nagar, New Delhi</span>
-            </div>
-
-            <h1 class="text-4xl sm:text-5xl lg:text-[3.65rem] font-extrabold tracking-tight leading-[1.06]">
-              Shaping Future
-              <span class="block font-serif italic font-semibold editorial-gradient-text mt-1">
-                Civil Servants
-              </span>
-            </h1>
-
-            <p class="text-lg sm:text-xl text-slate-300 max-w-2xl leading-relaxed font-normal">
-              Your trusted partner in UPSC and Civil Services preparation.
-              <span class="text-white font-semibold">{{ info.slogan }}</span>
-            </p>
-
-            <!-- 4 Official Brand Pillars -->
-            <div class="grid grid-cols-2 sm:grid-cols-4 gap-2.5 pt-1">
-              @for (pillar of info.pillars; track pillar) {
-                <div class="rounded-xl border border-white/10 bg-white/[0.06] px-3 py-2.5 text-center text-[10.5px] font-bold tracking-[0.14em] text-cobalt-200 backdrop-blur-sm">
-                  {{ pillar }}
-                </div>
-              }
-            </div>
-
-            <div class="flex flex-wrap items-center gap-3.5 pt-2">
-              <a
-                routerLink="/courses"
-                class="btn-primary px-7 py-3.5 text-base"
-              >
-                Explore Courses &amp; Fees &rarr;
-              </a>
-              <a
-                routerLink="/login"
-                class="btn-ghost-light px-7 py-3.5 text-base"
-              >
-                Student Login
-              </a>
-            </div>
-
-            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 pt-3 text-xs sm:text-sm text-slate-300 border-t border-white/10">
-              <span class="inline-flex items-center gap-1.5"><span class="text-teal-400 font-bold">&#10003;</span> Novel Mains-cum-Prelims Approach</span>
-              <span class="inline-flex items-center gap-1.5"><span class="text-teal-400 font-bold">&#10003;</span> 24+ Yrs History Optional Legacy</span>
-              <span class="inline-flex items-center gap-1.5"><span class="text-teal-400 font-bold">&#10003;</span> 1-to-1 Personalised Mentorship</span>
-            </div>
-          </div>
-
-          <!-- Right Executive Dossier Card -->
-          <div class="lg:col-span-5">
-            <div class="glass-navy rounded-3xl p-6 sm:p-8 space-y-6">
-              <div class="flex items-center gap-4 border-b border-white/10 pb-5">
-                <img
-                  src="/images/logo.jpg"
-                  alt="De Novo IAS Official Logo"
-                  class="h-16 w-16 rounded-2xl object-contain bg-white p-1 shadow-md shrink-0"
-                />
-                <div>
-                  <p class="text-[11px] font-bold uppercase tracking-[0.18em] text-cobalt-300">
-                    Official UPSC Centre
-                  </p>
-                  <h2 class="text-2xl font-extrabold text-white tracking-tight">DE NOVO IAS</h2>
-                  <p class="text-xs font-semibold tracking-widest text-teal-300">
-                    {{ info.tagline }}
-                  </p>
-                </div>
-              </div>
-
-              <!-- Director Spotlight -->
-              <div class="flex items-center gap-4 rounded-2xl bg-white/[0.06] border border-white/10 p-4 backdrop-blur-sm">
-                <img
-                  [src]="info.director.photoUrl"
-                  [alt]="info.director.name"
-                  class="h-16 w-16 rounded-xl object-cover object-top ring-2 ring-cobalt-400/60 shrink-0"
-                />
-                <div class="min-w-0">
-                  <p class="text-[10.5px] font-bold uppercase tracking-wider text-cobalt-300">
-                    Director &amp; Lead Mentor
-                  </p>
-                  <p class="text-base font-extrabold text-white truncate">{{ info.director.name }}</p>
-                  <p class="text-xs text-slate-300">{{ info.director.experience }} &bull; AMU Alumnus</p>
-                </div>
-              </div>
-
-              <div class="grid grid-cols-2 gap-3.5">
-                @for (stat of stats; track stat.label) {
-                  <div class="rounded-2xl bg-white/[0.04] border border-white/10 p-4 hover:bg-white/[0.07] transition-colors">
-                    <p class="text-xl sm:text-2xl font-extrabold text-white tabular-nums">{{ stat.value }}</p>
-                    <p class="text-[11px] text-slate-300 mt-0.5">{{ stat.label }}</p>
-                  </div>
-                }
-              </div>
-
-              <div class="rounded-2xl bg-cobalt-600/20 border border-cobalt-400/30 p-4 flex items-center justify-between gap-3">
-                <div class="text-xs">
-                  <p class="font-bold text-white">77, FF, Old Rajender Nagar Market</p>
-                  <p class="text-cobalt-200 font-semibold mt-0.5 tabular-nums">Office: {{ info.phoneDisplay }}</p>
-                </div>
-                <a
-                  routerLink="/contact"
-                  class="shrink-0 rounded-xl bg-white px-4 py-2 text-xs font-bold text-navy-900 hover:bg-cobalt-50 transition-colors"
-                >
-                  Visit Us
-                </a>
-              </div>
-            </div>
-          </div>
+    <!-- Dark, editorial hero inspired by the supplied homepage reference. -->
+    <section class="hero hero--denovo">
+      <div class="hero-copy">
+        <div class="hero-badge">
+          <span class="hero-live-dot" aria-hidden="true"></span>
+          <span class="hero-badge-text">DREAM&nbsp; | &nbsp;PREPARE&nbsp; | &nbsp;SERVE</span>
+          <span class="hero-badge-divider" aria-hidden="true">•</span>
+          <span class="hero-badge-place">OLD RAJENDER NAGAR, NEW DELHI</span>
         </div>
+        <h1 class="hero-headline">
+          <span class="hero-line-wrap"><span class="hero-line">Shaping Future</span></span>
+          <span class="hero-line-wrap"><span class="hero-line hero-line--2">Civil Servants</span></span>
+        </h1>
+        <p class="hero-lead">Your trusted partner in UPSC and Civil Services preparation. <strong>Prepare Today. Lead Tomorrow.</strong></p>
+        <div class="hero-tags" aria-label="Our approach">
+          <span class="hero-tag">UPSC</span>
+          <span class="hero-tag">CIVIL SERVICES</span>
+          <span class="hero-tag">NOVEL APPROACH</span>
+          <span class="hero-tag">ETHICAL FOUNDATION</span>
+        </div>
+        <div class="demo-form-wrap hero-actions">
+          <a routerLink="/courses" class="pill-btn pill-btn--dark">Explore Courses &amp; Fees <span aria-hidden="true">&#8594;</span></a>
+          <a routerLink="/login" class="pill-btn pill-btn--outline">Student Login</a>
+        </div>
+        <div class="hero-proof"><span>✓ Novel Mains-cum-Prelims Approach</span><span>✓ 24+ Yrs History Optional Legacy</span><span>✓ 1-to-1 Personalised Mentorship</span></div>
+      </div>
+
+      <div class="hero-media hero-dossier">
+        <div class="dossier-brand">
+          <img src="/images/logo.jpg" [alt]="info.name + ' logo'" />
+          <div><span class="dossier-kicker">OFFICIAL UPSC CENTRE</span><strong>DE NOVO <i>IAS</i></strong><small>DREAM | PREPARE | SERVE</small></div>
+        </div>
+        <a routerLink="/faculty" class="dossier-mentor">
+          <img [src]="info.director.photoUrl" [alt]="info.director.name" />
+          <span><small>DIRECTOR &amp; LEAD MENTOR</small><strong>{{ info.director.name }}</strong><em>24+ years of teaching experience · AMU alumnus</em></span>
+          <span class="dossier-arrow" aria-hidden="true">↗</span>
+        </a>
+        <div class="dossier-stats">
+          @for (stat of stats; track stat.label) {
+            <div class="dossier-stat"><strong>{{ stat.value }}</strong><span>{{ stat.label }}</span></div>
+          }
+        </div>
+        <div class="dossier-address"><span><strong>{{ info.address }}</strong><small>Office: {{ info.phoneDisplay }}</small></span><a routerLink="/contact">Visit Us <b aria-hidden="true">↗</b></a></div>
       </div>
     </section>
 
@@ -164,7 +83,7 @@ import { ContactFormComponent } from '../../../shared/components/contact-form.co
               <img
                 [src]="info.director.photoUrl"
                 [alt]="info.director.name"
-                class="h-80 w-full object-cover object-top"
+                class="h-80 w-full object-cover object-[center_22%]"
               />
               <div class="bg-navy-950 text-white px-4 py-3.5 border-t border-white/10">
                 <p class="font-bold text-sm text-white">{{ info.director.name }}</p>
@@ -242,29 +161,16 @@ import { ContactFormComponent } from '../../../shared/components/contact-form.co
     </section>
 
     <!-- 4. Featured Programmes 2026-2028 -->
-    <section class="py-20 bg-white border-y border-slate-200/70">
-      <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
-        <div class="flex flex-col md:flex-row md:items-end justify-between gap-6">
-          <div class="space-y-3 max-w-2xl">
-            <span class="pill-editorial">
-              Fee Structure 2026–2028
-            </span>
-            <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
-              UPSC Programmes &amp; Batches
-            </h2>
-            <p class="text-slate-600">
-              Choose from Integrated Target 2028, GS Mains 2027, History Optional 2027, or Flexible Weekend 1-to-1 Mentorship.
-            </p>
+    <section class="fee-band band-paper">
+      <div class="fee-container">
+        <div class="fee-header">
+          <div><span class="eyebrow eyebrow-blue">FEE STRUCTURE 2026–2028</span>
+            <h2 class="fee-title">UPSC Programmes &amp; Batches</h2>
+            <p class="fee-sub">A focused programme for each stage of your preparation. Hover a course to preview its details.</p>
           </div>
-          <a
-            routerLink="/courses"
-            class="btn-primary self-start md:self-auto"
-          >
-            Full Fee Structure 2026–28 &rarr;
-          </a>
+          <a routerLink="/courses" class="fee-all-link">View full fee structure <span aria-hidden="true">→</span></a>
         </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6">
+        <div class="fee-grid">
           @for (course of courses().slice(0, 5); track course._id) {
             <app-course-card [course]="course" />
           }
@@ -323,7 +229,7 @@ import { ContactFormComponent } from '../../../shared/components/contact-form.co
           </div>
           <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
             <div class="group rounded-2xl overflow-hidden border border-slate-200/90 bg-white shadow-card flex flex-col hover:border-cobalt-300 transition-colors">
-              <div class="overflow-hidden h-52">
+              <div class="overflow-hidden h-72">
                 <img src="/images/classroom.jpg" alt="De Novo IAS Classroom" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
               <div class="p-5 flex-1">
@@ -333,7 +239,7 @@ import { ContactFormComponent } from '../../../shared/components/contact-form.co
               </div>
             </div>
             <div class="group rounded-2xl overflow-hidden border border-slate-200/90 bg-white shadow-card flex flex-col hover:border-cobalt-300 transition-colors">
-              <div class="overflow-hidden h-52">
+              <div class="overflow-hidden h-72">
                 <img src="/images/mentorship-room.jpg" alt="1-to-1 Mentorship Room" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
               </div>
               <div class="p-5 flex-1">
@@ -363,15 +269,12 @@ import { ContactFormComponent } from '../../../shared/components/contact-form.co
     </section>
 
     <!-- 8. FAQ Section -->
-    <section class="py-20 bg-paper-100">
-      <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-10">
-        <div class="text-center max-w-2xl mx-auto space-y-3">
-          <span class="pill-editorial">
-            Admissions &amp; Pedagogy
-          </span>
-          <h2 class="text-3xl sm:text-4xl font-extrabold text-navy-900 tracking-tight">
-            Frequently Asked Questions
-          </h2>
+    <section class="faq-band">
+      <div class="faq-container">
+        <div class="faq-heading">
+          <span class="eyebrow eyebrow-blue">ADMISSIONS &amp; PEDAGOGY</span>
+          <h2>Frequently Asked Questions</h2>
+          <p>Clear answers about programmes, teaching and getting started.</p>
         </div>
         <app-faq-accordion />
       </div>

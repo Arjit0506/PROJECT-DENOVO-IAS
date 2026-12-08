@@ -6,59 +6,31 @@ import { Course } from '../../core/models/academy.models';
   selector: 'app-course-card',
   standalone: true,
   imports: [RouterLink],
+  styleUrl: './course-card.component.css',
   template: `
-    <article
-      class="group h-full flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-cobalt-400/70 hover:shadow-xl"
-    >
-      <div class="h-1 w-full bg-gradient-to-r from-navy-900 via-cobalt-600 to-teal-500"></div>
-      <div class="p-6 space-y-3 pb-4">
-        <div class="flex flex-wrap items-center justify-between gap-2">
-          <span
-            class="inline-flex items-center rounded-full border border-cobalt-200 bg-cobalt-50 px-3 py-0.5 text-[11px] font-bold text-cobalt-700"
-          >
-            {{ course.category || 'UPSC CSE' }}
-          </span>
-          <span
-            class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 bg-paper-100 border border-paper-300/60 px-2.5 py-0.5 rounded-full"
-          >
-            {{ course.duration }}
-          </span>
-        </div>
-        <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 group-hover:text-cobalt-700 transition-colors leading-snug">
-          {{ course.title }}
-        </h3>
-      </div>
-
-      <div class="px-6 flex-1 space-y-4 pb-6">
-        <p class="text-sm leading-relaxed text-slate-600">{{ course.description }}</p>
-
+    <article class="fee-card" [class.featured]="course._id === 'course-target-2028-history'" tabindex="0">
+      <div class="fee-top-rule" aria-hidden="true"></div>
+      <div class="fee-card-main">
+        <div class="fee-pills"><span class="fee-category">{{ course.category || 'UPSC CSE' }}</span><span class="fee-duration">{{ course.duration }}</span></div>
+        <h3 class="fee-card-title">{{ course.title }}</h3>
+        <p class="fee-card-description">{{ course.description }}</p>
         @if (course.highlights?.length) {
-          <ul class="space-y-2 pt-3 border-t border-slate-100">
+          <ul class="fee-highlights">
             @for (item of course.highlights?.slice(0, 4); track item) {
-              <li class="flex items-start gap-2.5 text-xs font-medium text-slate-700">
-                <span class="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-600 font-bold text-[10px]">
-                  &#10003;
-                </span>
-                <span>{{ item }}</span>
-              </li>
+              <li><span aria-hidden="true">✓</span>{{ item }}</li>
             }
           </ul>
         }
       </div>
-
-      <div class="px-6 py-4 border-t border-slate-100 flex items-center justify-between gap-3 bg-paper-50">
-        <div class="text-xs text-slate-500">
-          <span class="block font-semibold text-slate-600">{{ course.mode || 'Offline + Online' }}</span>
-          @if (course.fee) {
-            <span class="block mt-0.5 text-base font-extrabold text-navy-900 tabular-nums">{{ course.fee }}</span>
-          }
-        </div>
-        <a
-          routerLink="/contact"
-          class="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 px-4 py-2 text-xs font-bold text-white group-hover:bg-cobalt-600 transition-colors"
-        >
-          Enquire <span class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
-        </a>
+      <footer class="fee-card-footer">
+        <div><span class="fee-mode">{{ course.mode || 'Offline + Online' }}</span><strong class="fee-price">{{ course.fee }}</strong></div>
+        <a routerLink="/contact" class="fee-enquire">Enquire <span aria-hidden="true">→</span></a>
+      </footer>
+      <div class="fee-popup" role="tooltip">
+        <span class="popup-label">PROGRAMME DETAILS</span>
+        <strong>{{ course.title }}</strong>
+        <p>{{ course.mode }} · {{ course.duration }}</p>
+        @if (course.highlights?.length) { <span class="popup-focus">{{ course.highlights?.[0] }}</span> }
       </div>
     </article>
   `,
