@@ -18,7 +18,6 @@ import { ContactFormComponent } from '../../../shared/components/contact-form.co
 @Component({
   selector: 'app-home',
   standalone: true,
-  styleUrl: './home.component.juice.css',
   imports: [
     RouterLink,
     CourseCardComponent,
