@@ -8,17 +8,18 @@ import { SeoService } from '../../../core/services/seo.service';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <div class="min-h-screen navy-hero-gradient flex items-center justify-center p-4">
-      <div class="max-w-lg w-full rounded-3xl border border-gold-400/30 bg-white p-8 sm:p-10 text-center shadow-2xl space-y-6">
-        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-red-50 border border-red-200 text-red-600 font-bold text-2xl">
+    <div class="min-h-screen navy-hero-gradient relative overflow-hidden flex items-center justify-center p-4">
+      <div aria-hidden="true" class="pointer-events-none absolute inset-0 architectural-grid opacity-55"></div>
+      <div class="relative max-w-lg w-full rounded-3xl border border-white/15 bg-white p-8 sm:p-10 text-center shadow-2xl space-y-6">
+        <div class="mx-auto flex h-16 w-16 items-center justify-center rounded-2xl bg-terracotta-50 border border-terracotta-200 text-terracotta-600 font-extrabold text-2xl">
           !
         </div>
 
         <div class="space-y-2">
-          <span class="inline-block rounded-full bg-red-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-red-700 border border-red-200">
+          <span class="inline-block rounded-full bg-terracotta-50 px-3.5 py-1 text-xs font-bold uppercase tracking-widest text-terracotta-700 border border-terracotta-200">
             Access Denied (403)
           </span>
-          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900">
+          <h1 class="text-2xl sm:text-3xl font-extrabold text-navy-900 tracking-tight">
             {{ isUnauthenticated() ? 'Authentication Required' : 'Unauthorized Role Access' }}
           </h1>
           <p class="text-sm text-slate-600 leading-relaxed">
@@ -32,18 +33,18 @@ import { SeoService } from '../../../core/services/seo.service';
 
         <div class="flex flex-wrap items-center justify-center gap-3 pt-2">
           @if (isUnauthenticated()) {
-            <a routerLink="/login" class="rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 px-6 py-3 text-sm font-semibold text-navy-900 shadow-gold">
+            <a routerLink="/login" class="btn-primary">
               Sign In Now
             </a>
           } @else {
             <a
               [routerLink]="auth.isAdmin() ? '/admin/dashboard' : '/student/dashboard'"
-              class="rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 px-6 py-3 text-sm font-semibold text-navy-900 shadow-gold"
+              class="btn-primary"
             >
               Go to My Dashboard
             </a>
           }
-          <a routerLink="/" class="rounded-xl border border-navy-200 bg-white px-6 py-3 text-sm font-semibold text-navy-800 hover:bg-navy-50">
+          <a routerLink="/" class="rounded-xl border border-slate-200 bg-white px-6 py-3 text-sm font-bold text-navy-900 hover:bg-paper-100 transition-colors">
             Public Home
           </a>
         </div>

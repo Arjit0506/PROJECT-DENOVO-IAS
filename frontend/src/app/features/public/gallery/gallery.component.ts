@@ -8,30 +8,31 @@ import { GalleryCategory, GalleryItem } from '../../../core/models/academy.model
   standalone: true,
   template: `
     <div class="pb-20">
-      <section class="navy-hero-gradient text-white py-20">
-        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <span class="inline-block rounded-full bg-gold-500/20 border border-gold-400/30 px-4 py-1 text-xs font-bold uppercase tracking-widest text-gold-300">
+      <section class="navy-hero-gradient text-white py-20 relative overflow-hidden">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 architectural-grid opacity-60"></div>
+        <div class="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-4">
+          <span class="pill-dark">
             Campus Life &amp; Events
           </span>
-          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">De Nova IAS Gallery</h1>
+          <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">De Novo IAS Gallery</h1>
           <p class="max-w-2xl mx-auto text-slate-300 text-base sm:text-lg">
             Highlights from ranker felicitations, policy seminars, answer writing workshops, and our study halls.
           </p>
         </div>
       </section>
 
-      <section class="py-16 bg-slate-50/70">
+      <section class="py-16 bg-paper-100">
         <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-8">
           <div class="flex flex-wrap items-center justify-center gap-2">
             @for (cat of categories; track cat) {
               <button
                 type="button"
                 (click)="selectedCategory.set(cat)"
-                class="rounded-full px-4 py-2 text-sm font-semibold transition-all"
+                class="rounded-full px-4 py-2 text-sm font-bold transition-all"
                 [class]="
                   selectedCategory() === cat
-                    ? 'bg-navy-800 text-white shadow-md'
-                    : 'bg-white border border-slate-200 text-navy-700 hover:border-gold-400'
+                    ? 'bg-navy-900 text-white shadow-md'
+                    : 'bg-white border border-slate-200 text-navy-900 hover:border-cobalt-400'
                 "
               >
                 {{ cat }}
@@ -43,7 +44,7 @@ import { GalleryCategory, GalleryItem } from '../../../core/models/academy.model
             @for (item of filtered(); track item._id) {
               <div
                 (click)="activeItem.set(item)"
-                class="group relative cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm hover:shadow-xl transition-all"
+                class="group relative cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card hover:shadow-xl hover:border-cobalt-400/70 transition-all"
               >
                 <div class="relative h-64 w-full overflow-hidden">
                   <img
@@ -51,12 +52,12 @@ import { GalleryCategory, GalleryItem } from '../../../core/models/academy.model
                     [alt]="item.title || item.category"
                     class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                   />
-                  <div class="absolute inset-0 bg-gradient-to-t from-navy-900/85 via-navy-900/20 to-transparent"></div>
+                  <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/20 to-transparent"></div>
                   <div class="absolute bottom-4 left-4 right-4 space-y-1.5">
-                    <span class="inline-block rounded-full bg-gold-50 px-3 py-0.5 text-xs font-semibold text-gold-800">
+                    <span class="inline-block rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-3 py-0.5 text-xs font-semibold text-white">
                       {{ item.category }}
                     </span>
-                    <h3 class="text-base font-bold text-white">{{ item.title || 'De Nova Campus Moment' }}</h3>
+                    <h3 class="text-base font-bold text-white">{{ item.title || 'De Novo Campus Moment' }}</h3>
                     @if (item.caption) {
                       <p class="text-xs text-slate-200 line-clamp-2">{{ item.caption }}</p>
                     }
@@ -70,7 +71,7 @@ import { GalleryCategory, GalleryItem } from '../../../core/models/academy.model
 
       @if (activeItem(); as preview) {
         <div
-          class="fixed inset-0 z-50 flex items-center justify-center bg-navy-900/70 backdrop-blur-sm p-4"
+          class="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/75 backdrop-blur-sm p-4"
           (click)="activeItem.set(null)"
         >
           <div
@@ -79,10 +80,10 @@ import { GalleryCategory, GalleryItem } from '../../../core/models/academy.model
           >
             <div class="flex items-start justify-between gap-4">
               <div>
-                <span class="inline-block rounded-full bg-gold-50 border border-gold-300 px-3 py-0.5 text-xs font-semibold text-gold-800 mb-1">
+                <span class="inline-block rounded-full bg-cobalt-50 border border-cobalt-200 px-3 py-0.5 text-xs font-bold text-cobalt-700 mb-1">
                   {{ preview.category }}
                 </span>
-                <h3 class="text-xl font-bold text-navy-900">{{ preview.title }}</h3>
+                <h3 class="text-xl font-extrabold text-navy-900">{{ preview.title }}</h3>
                 @if (preview.caption) {
                   <p class="text-sm text-slate-500">{{ preview.caption }}</p>
                 }
@@ -130,7 +131,7 @@ export class GalleryComponent implements OnInit {
   ngOnInit() {
     this.seo.update(
       'Campus Gallery',
-      'Explore events, national seminars, Mains workshops, and campus facilities at De Nova IAS Academy.'
+      'Explore events, national seminars, Mains workshops, and campus facilities at De Novo IAS Academy.'
     );
     this.api.getGallery().subscribe((data) => this.items.set(data));
   }

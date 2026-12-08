@@ -7,24 +7,24 @@ import { Course } from '../../core/models/academy.models';
   standalone: true,
   imports: [RouterLink],
   template: `
-    <div
-      class="group h-full flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-gold-400/80 hover:shadow-xl"
+    <article
+      class="group h-full flex flex-col overflow-hidden rounded-2xl border border-slate-200/90 bg-white shadow-card transition-all duration-300 hover:-translate-y-1 hover:border-cobalt-400/70 hover:shadow-xl"
     >
-      <div class="h-1.5 w-full bg-gradient-to-r from-navy-800 via-navy-600 to-gold-500"></div>
+      <div class="h-1 w-full bg-gradient-to-r from-navy-900 via-cobalt-600 to-teal-500"></div>
       <div class="p-6 space-y-3 pb-4">
-        <div class="flex items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center justify-between gap-2">
           <span
-            class="inline-flex items-center rounded-full border border-gold-300 bg-gold-50 px-3 py-0.5 text-xs font-semibold text-gold-800"
+            class="inline-flex items-center rounded-full border border-cobalt-200 bg-cobalt-50 px-3 py-0.5 text-[11px] font-bold text-cobalt-700"
           >
             {{ course.category || 'UPSC CSE' }}
           </span>
           <span
-            class="inline-flex items-center gap-1.5 text-xs font-semibold text-navy-700 bg-navy-50 px-2.5 py-1 rounded-full"
+            class="inline-flex items-center gap-1.5 text-[11px] font-semibold text-slate-600 bg-paper-100 border border-paper-300/60 px-2.5 py-0.5 rounded-full"
           >
             {{ course.duration }}
           </span>
         </div>
-        <h3 class="text-xl font-bold text-navy-900 group-hover:text-navy-600 transition-colors">
+        <h3 class="text-lg sm:text-xl font-extrabold text-navy-900 group-hover:text-cobalt-700 transition-colors leading-snug">
           {{ course.title }}
         </h3>
       </div>
@@ -33,10 +33,12 @@ import { Course } from '../../core/models/academy.models';
         <p class="text-sm leading-relaxed text-slate-600">{{ course.description }}</p>
 
         @if (course.highlights?.length) {
-          <ul class="space-y-2 pt-2 border-t border-slate-100">
+          <ul class="space-y-2 pt-3 border-t border-slate-100">
             @for (item of course.highlights?.slice(0, 4); track item) {
-              <li class="flex items-start gap-2 text-xs font-medium text-slate-700">
-                <span class="text-gold-600 font-bold mt-0.5">&#10003;</span>
+              <li class="flex items-start gap-2.5 text-xs font-medium text-slate-700">
+                <span class="mt-0.5 inline-flex h-4 w-4 shrink-0 items-center justify-center rounded-full bg-teal-50 text-teal-600 font-bold text-[10px]">
+                  &#10003;
+                </span>
                 <span>{{ item }}</span>
               </li>
             }
@@ -44,21 +46,21 @@ import { Course } from '../../core/models/academy.models';
         }
       </div>
 
-      <div class="px-6 py-4 border-t border-slate-100 flex items-center justify-between gap-3 bg-slate-50/50">
+      <div class="px-6 py-4 border-t border-slate-100 flex items-center justify-between gap-3 bg-paper-50">
         <div class="text-xs text-slate-500">
-          <span class="block font-semibold text-navy-800">{{ course.mode || 'Offline + Online' }}</span>
+          <span class="block font-semibold text-slate-600">{{ course.mode || 'Offline + Online' }}</span>
           @if (course.fee) {
-            <span class="block mt-0.5 font-bold text-navy-900">{{ course.fee }}</span>
+            <span class="block mt-0.5 text-base font-extrabold text-navy-900 tabular-nums">{{ course.fee }}</span>
           }
         </div>
         <a
           routerLink="/contact"
-          class="inline-flex items-center gap-1.5 rounded-lg bg-navy-800 px-3.5 py-2 text-xs font-semibold text-white hover:bg-navy-700 transition-colors"
+          class="inline-flex items-center gap-1.5 rounded-xl bg-navy-900 px-4 py-2 text-xs font-bold text-white group-hover:bg-cobalt-600 transition-colors"
         >
-          Enquire &rarr;
+          Enquire <span class="transition-transform group-hover:translate-x-0.5">&rarr;</span>
         </a>
       </div>
-    </div>
+    </article>
   `,
 })
 export class CourseCardComponent {

@@ -10,82 +10,82 @@ import { AuthService } from '../../core/services/auth.service';
   template: `
     <div class="space-y-6">
       <div>
-        <h2 class="text-2xl font-extrabold text-navy-900">My Account &amp; Profile</h2>
+        <h2 class="text-2xl font-extrabold text-navy-900 tracking-tight">My Account &amp; Profile</h2>
         <p class="text-sm text-slate-600 mt-1">
           Keep your contact details, target CSE attempt year, and password up to date.
         </p>
       </div>
 
-      <div class="max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-sm">
+      <div class="max-w-2xl rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 shadow-card">
         <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4">
           @if (error()) {
-            <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+            <div class="rounded-xl border border-terracotta-200 bg-terracotta-50 px-4 py-3 text-sm text-terracotta-800">
               {{ error() }}
             </div>
           }
           @if (success()) {
-            <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+            <div class="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-800">
               &#10003; {{ success() }}
             </div>
           }
 
           <div class="space-y-1.5">
-            <label class="block text-sm font-medium text-navy-800">Registered Email (Read-only)</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Registered Email (Read-only)</label>
             <input
               [value]="email()"
               disabled
-              class="flex h-11 w-full rounded-lg border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-500"
+              class="flex h-11 w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 text-sm text-slate-500"
             />
           </div>
 
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
             <div class="space-y-1.5">
-              <label class="block text-sm font-medium text-navy-800">Full Name</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Full Name</label>
               <input
                 formControlName="name"
-                class="flex h-11 w-full rounded-lg border border-slate-200 px-3.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500"
+                class="flex h-11 w-full rounded-xl border border-slate-200 bg-paper-50 px-3.5 text-sm text-navy-900 focus:bg-white focus:border-cobalt-500 focus:outline-none focus:ring-2 focus:ring-cobalt-500/20"
               />
             </div>
             <div class="space-y-1.5">
-              <label class="block text-sm font-medium text-navy-800">Phone Number</label>
+              <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Phone Number</label>
               <input
                 formControlName="phone"
-                class="flex h-11 w-full rounded-lg border border-slate-200 px-3.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500"
+                class="flex h-11 w-full rounded-xl border border-slate-200 bg-paper-50 px-3.5 text-sm text-navy-900 focus:bg-white focus:border-cobalt-500 focus:outline-none focus:ring-2 focus:ring-cobalt-500/20"
               />
             </div>
           </div>
 
           <div class="space-y-1.5">
-            <label class="block text-sm font-medium text-navy-800">Target UPSC CSE Year</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Target UPSC CSE Year</label>
             <input
               formControlName="targetYear"
-              class="flex h-11 w-full rounded-lg border border-slate-200 px-3.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500"
+              class="flex h-11 w-full rounded-xl border border-slate-200 bg-paper-50 px-3.5 text-sm text-navy-900 focus:bg-white focus:border-cobalt-500 focus:outline-none focus:ring-2 focus:ring-cobalt-500/20"
             />
           </div>
 
           <div class="space-y-1.5">
-            <label class="block text-sm font-medium text-navy-800">Optional Subject &amp; Academic Bio</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Optional Subject &amp; Academic Bio</label>
             <textarea
               formControlName="bio"
               rows="3"
-              class="flex w-full rounded-lg border border-slate-200 px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500"
+              class="flex w-full rounded-xl border border-slate-200 bg-paper-50 px-3.5 py-2.5 text-sm text-navy-900 focus:bg-white focus:border-cobalt-500 focus:outline-none focus:ring-2 focus:ring-cobalt-500/20"
             ></textarea>
           </div>
 
           <div class="space-y-1.5">
-            <label class="block text-sm font-medium text-navy-800">Change Password (leave blank to keep current)</label>
+            <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Change Password (leave blank to keep current)</label>
             <input
               formControlName="password"
               type="password"
               placeholder="Minimum 8 characters"
-              class="flex h-11 w-full rounded-lg border border-slate-200 px-3.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500"
+              class="flex h-11 w-full rounded-xl border border-slate-200 bg-paper-50 px-3.5 text-sm text-navy-900 focus:bg-white focus:border-cobalt-500 focus:outline-none focus:ring-2 focus:ring-cobalt-500/20"
             />
           </div>
 
           <button
             type="submit"
             [disabled]="saving()"
-            class="rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 px-6 py-2.5 text-sm font-semibold text-navy-900 shadow-gold disabled:opacity-50"
+            class="btn-primary"
           >
             {{ saving() ? 'Saving Changes...' : 'Save Profile' }}
           </button>

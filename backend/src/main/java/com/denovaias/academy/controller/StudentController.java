@@ -41,7 +41,7 @@ public class StudentController {
     @GetMapping
     public Map<String, Object> list() {
         List<DtoMapper.UserResponse> students = userRepository
-            .findAllByOrderByCreatedAtDesc()
+            .findByRoleOrderByCreatedAtDesc(Role.STUDENT)
             .stream()
             .map(DtoMapper::toUserResponse)
             .toList();

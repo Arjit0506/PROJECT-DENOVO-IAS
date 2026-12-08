@@ -10,9 +10,10 @@ import { TestimonialCarouselComponent } from '../../../shared/components/testimo
   imports: [TestimonialCarouselComponent],
   template: `
     <div class="pb-20">
-      <section class="navy-hero-gradient text-white py-20">
-        <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-4">
-          <span class="inline-block rounded-full bg-gold-500/20 border border-gold-400/30 px-4 py-1 text-xs font-bold uppercase tracking-widest text-gold-300">
+      <section class="navy-hero-gradient text-white py-20 relative overflow-hidden">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 architectural-grid opacity-60"></div>
+        <div class="container relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 text-center space-y-4">
+          <span class="pill-dark">
             Mentorship &amp; Outcomes
           </span>
           <h1 class="text-4xl sm:text-5xl font-extrabold tracking-tight">Success Stories &amp; Aspirant Voices</h1>
@@ -22,29 +23,29 @@ import { TestimonialCarouselComponent } from '../../../shared/components/testimo
         </div>
       </section>
 
-      <section class="py-16 bg-slate-50/70">
+      <section class="py-16 bg-paper-100">
         <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div class="grid grid-cols-1 md:grid-cols-2 gap-7">
             @for (story of stories(); track story._id) {
-              <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start shadow-sm hover:border-gold-400 transition-all hover:shadow-lg">
+              <div class="rounded-2xl border border-slate-200 bg-white p-6 sm:p-8 flex flex-col sm:flex-row gap-6 items-start shadow-card hover:border-cobalt-400 transition-all hover:shadow-xl">
                 <img
                   [src]="story.imageUrl || '/images/director.jpg'"
                   [alt]="story.studentName"
-                  class="h-28 w-28 rounded-2xl object-cover object-top border-2 border-gold-400 shrink-0"
+                  class="h-28 w-28 rounded-2xl object-cover object-top ring-2 ring-cobalt-400/60 shrink-0"
                 />
                 <div class="space-y-3">
                   <div class="flex flex-wrap items-center gap-2">
-                    <span class="rounded-full bg-gold-50 border border-gold-300 px-3 py-0.5 text-xs font-bold text-gold-800">
+                    <span class="rounded-full bg-cobalt-50 border border-cobalt-200 px-3 py-0.5 text-xs font-bold text-cobalt-700">
                       {{ story.rank }}
                     </span>
                     @if (story.year) {
-                      <span class="rounded-full bg-navy-50 px-3 py-0.5 text-xs font-semibold text-navy-700">
+                      <span class="rounded-full bg-paper-100 border border-paper-300/60 px-3 py-0.5 text-xs font-semibold text-navy-900 tabular-nums">
                         {{ story.year }}
                       </span>
                     }
                   </div>
                   <div>
-                    <h2 class="text-xl font-bold text-navy-900">{{ story.studentName }}</h2>
+                    <h2 class="text-xl font-extrabold text-navy-900">{{ story.studentName }}</h2>
                     @if (story.optionalSubject) {
                       <p class="text-xs font-semibold text-slate-500 mt-0.5">{{ story.optionalSubject }}</p>
                     }
@@ -60,7 +61,7 @@ import { TestimonialCarouselComponent } from '../../../shared/components/testimo
       <section class="py-16 bg-white">
         <div class="container mx-auto max-w-7xl px-4 sm:px-6 lg:px-8 space-y-12">
           <div class="text-center">
-            <h2 class="text-3xl font-extrabold text-navy-900">Student Perspectives</h2>
+            <h2 class="text-3xl font-extrabold text-navy-900 tracking-tight">Student Perspectives</h2>
           </div>
           <app-testimonial-carousel [testimonials]="testimonials()" />
         </div>

@@ -9,61 +9,61 @@ import { ApiService } from '../../core/services/api.service';
   template: `
     <form [formGroup]="form" (ngSubmit)="onSubmit()" class="space-y-4" novalidate>
       @if (error()) {
-        <div class="rounded-lg border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-700">
+        <div class="rounded-xl border border-terracotta-200 bg-terracotta-50 px-4 py-3 text-sm text-terracotta-800">
           {{ error() }}
         </div>
       }
       @if (success()) {
-        <div class="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-3 text-sm text-emerald-800">
+        <div class="rounded-xl border border-teal-200 bg-teal-50 px-4 py-3 text-sm text-teal-800">
           &#10003; {{ success() }}
         </div>
       }
 
       <div [class]="compact ? 'grid grid-cols-1 sm:grid-cols-2 gap-4' : 'space-y-4'">
         <div class="space-y-1.5">
-          <label class="block text-sm font-medium text-navy-800">Full Name</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Full Name</label>
           <input
             formControlName="name"
             placeholder="e.g. Aarav Sharma"
-            class="flex h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500"
+            class="flex h-11 w-full rounded-xl border border-slate-200 bg-paper-50 px-3.5 text-sm text-navy-900 placeholder:text-slate-400 focus:bg-white focus:border-cobalt-500 focus:outline-none focus:ring-2 focus:ring-cobalt-500/20 transition-all"
           />
         </div>
 
         <div class="space-y-1.5">
-          <label class="block text-sm font-medium text-navy-800">Phone Number</label>
+          <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Phone Number</label>
           <input
             formControlName="phone"
             type="tel"
             placeholder="+91 98765 43210"
-            class="flex h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500"
+            class="flex h-11 w-full rounded-xl border border-slate-200 bg-paper-50 px-3.5 text-sm text-navy-900 placeholder:text-slate-400 focus:bg-white focus:border-cobalt-500 focus:outline-none focus:ring-2 focus:ring-cobalt-500/20 transition-all"
           />
         </div>
       </div>
 
       <div class="space-y-1.5">
-        <label class="block text-sm font-medium text-navy-800">Email Address</label>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Email Address</label>
         <input
           formControlName="email"
           type="email"
           placeholder="you@example.com"
-          class="flex h-11 w-full rounded-lg border border-slate-200 bg-white px-3.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500"
+          class="flex h-11 w-full rounded-xl border border-slate-200 bg-paper-50 px-3.5 text-sm text-navy-900 placeholder:text-slate-400 focus:bg-white focus:border-cobalt-500 focus:outline-none focus:ring-2 focus:ring-cobalt-500/20 transition-all"
         />
       </div>
 
       <div class="space-y-1.5">
-        <label class="block text-sm font-medium text-navy-800">How can we guide you?</label>
+        <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">How can we guide you?</label>
         <textarea
           formControlName="message"
           [rows]="compact ? 3 : 4"
           placeholder="Share your target UPSC attempt year, preferred batch, or questions..."
-          class="flex w-full rounded-lg border border-slate-200 bg-white px-3.5 py-2.5 text-sm text-navy-900 focus:outline-none focus:ring-2 focus:ring-gold-500"
+          class="flex w-full rounded-xl border border-slate-200 bg-paper-50 px-3.5 py-2.5 text-sm text-navy-900 placeholder:text-slate-400 focus:bg-white focus:border-cobalt-500 focus:outline-none focus:ring-2 focus:ring-cobalt-500/20 transition-all"
         ></textarea>
       </div>
 
       <button
         type="submit"
         [disabled]="submitting()"
-        class="w-full h-12 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 text-navy-900 font-semibold shadow-gold hover:from-gold-400 hover:to-gold-300 disabled:opacity-50 transition-all"
+        class="btn-primary w-full h-12"
       >
         {{ submitting() ? 'Sending Enquiry...' : 'Request Academic Counseling' }}
       </button>

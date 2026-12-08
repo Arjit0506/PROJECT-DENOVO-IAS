@@ -15,7 +15,7 @@ public class GalleryItem {
     @Column(length = 36)
     private String id;
 
-    @Column(name = "image_url", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "image_url", nullable = false, columnDefinition = "LONGTEXT")
     private String imageUrl;
 
     @Column(nullable = false, length = 60)

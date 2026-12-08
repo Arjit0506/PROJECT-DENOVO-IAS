@@ -8,34 +8,79 @@
   }
 
   body {
-    @apply bg-[#F8FAFC] text-[#0B1F44] font-sans antialiased selection:bg-gold-200 selection:text-navy-900;
+    @apply bg-[#FAF9F5] text-navy-900 font-sans antialiased selection:bg-cobalt-100 selection:text-navy-900;
   }
 }
 
 @layer utilities {
   .glass-panel {
-    @apply bg-white/80 backdrop-blur-md border border-white/60 shadow-glass;
+    @apply bg-white/85 backdrop-blur-xl border border-slate-200/80 shadow-glass;
   }
 
   .glass-navy {
-    @apply bg-navy-800/85 backdrop-blur-md border border-gold-400/20 shadow-glass;
+    background: linear-gradient(
+      145deg,
+      rgba(15, 33, 71, 0.86) 0%,
+      rgba(9, 19, 43, 0.92) 100%
+    );
+    @apply backdrop-blur-xl border border-white/15 shadow-2xl;
   }
 
-  .gold-gradient-text {
-    @apply bg-gradient-to-r from-gold-400 via-gold-500 to-gold-300 bg-clip-text text-transparent;
+  .editorial-gradient-text {
+    @apply bg-gradient-to-r from-cobalt-300 via-sky-200 to-teal-300 bg-clip-text text-transparent;
   }
 
   .navy-hero-gradient {
-    background: radial-gradient(circle at 15% 20%, rgba(200, 155, 60, 0.16), transparent 45%),
-      radial-gradient(circle at 85% 30%, rgba(36, 84, 173, 0.35), transparent 50%),
-      linear-gradient(135deg, #07142e 0%, #0b1f44 50%, #102c64 100%);
+    background-color: #071026;
+    background-image:
+      radial-gradient(ellipse 65% 55% at 12% 18%, rgba(37, 99, 235, 0.28), transparent 60%),
+      radial-gradient(ellipse 55% 50% at 88% 22%, rgba(20, 184, 166, 0.16), transparent 58%),
+      radial-gradient(ellipse 45% 40% at 75% 88%, rgba(226, 78, 46, 0.12), transparent 60%),
+      linear-gradient(155deg, #060d1f 0%, #09132b 52%, #0e1e42 100%);
+  }
+
+  .architectural-grid {
+    background-image:
+      linear-gradient(to right, rgba(255, 255, 255, 0.05) 1px, transparent 1px),
+      linear-gradient(to bottom, rgba(255, 255, 255, 0.05) 1px, transparent 1px);
+    background-size: 48px 48px;
+  }
+
+  .paper-grid {
+    background-color: #FAF9F5;
+    background-image: radial-gradient(rgba(9, 19, 43, 0.06) 1px, transparent 1px);
+    background-size: 24px 24px;
+  }
+
+  .btn-primary {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-cobalt-600 px-6 py-3 text-sm font-bold text-white shadow-cobalt hover:bg-cobalt-500 active:translate-y-px transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ink {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl bg-navy-900 px-6 py-3 text-sm font-bold text-white shadow-ink hover:bg-navy-800 active:translate-y-px transition-all duration-200 disabled:opacity-50 disabled:pointer-events-none;
+  }
+
+  .btn-ghost-light {
+    @apply inline-flex items-center justify-center gap-2 rounded-xl border border-white/20 bg-white/10 px-6 py-3 text-sm font-semibold text-white backdrop-blur-md hover:bg-white/20 hover:border-white/35 transition-all duration-200;
+  }
+
+  .pill-editorial {
+    @apply inline-flex items-center gap-1.5 rounded-full border border-cobalt-200/80 bg-cobalt-50 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.16em] text-cobalt-700;
+  }
+
+  .pill-dark {
+    @apply inline-flex items-center gap-2 rounded-full border border-cobalt-400/30 bg-cobalt-500/15 px-3.5 py-1 text-[11px] font-bold uppercase tracking-[0.18em] text-cobalt-200 backdrop-blur-sm;
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
   }
 }
 
 @keyframes fadeInUp {
   from {
     opacity: 0;
-    transform: translateY(18px);
+    transform: translateY(16px);
   }
   to {
     opacity: 1;
@@ -44,5 +89,5 @@
 }
 
 .animate-fade-up {
-  animation: fadeInUp 0.55s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: fadeInUp 0.5s cubic-bezier(0.22, 1, 0.36, 1) both;
 }

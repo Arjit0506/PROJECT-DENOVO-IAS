@@ -2,6 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../core/services/api.service';
 import { GalleryCategory, GalleryItem } from '../../core/models/academy.models';
+import { formatFileSize, readFileAsDataUrl } from '../../core/utils/file.utils';
 
 @Component({
   selector: 'app-admin-gallery',
@@ -9,17 +10,17 @@ import { GalleryCategory, GalleryItem } from '../../core/models/academy.models';
   imports: [FormsModule],
   template: `
     <div class="space-y-6">
-      <div class="flex items-center justify-between">
+      <div class="flex items-center justify-between gap-4 flex-wrap">
         <div>
-          <h2 class="text-2xl font-extrabold text-navy-900">Gallery Management</h2>
-          <p class="text-sm text-slate-600 mt-1">Curate photos across Events, Seminars, Workshops, and Institute Photos.</p>
+          <h2 class="text-2xl font-extrabold text-navy-900 tracking-tight">Gallery Management</h2>
+          <p class="text-sm text-slate-600 mt-1">Upload and curate campus photos across Events, Seminars, Workshops, and Institute Photos.</p>
         </div>
         <button
           type="button"
           (click)="openCreate()"
-          class="rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 px-5 py-2.5 text-sm font-semibold text-navy-900 shadow-gold"
+          class="btn-primary px-5 py-2.5"
         >
-          + Add Gallery Photo
+          + Upload Gallery Photo
         </button>
       </div>
 
@@ -29,15 +30,15 @@ import { GalleryCategory, GalleryItem } from '../../core/models/academy.models';
             <img [src]="item.imageUrl" [alt]="item.title || item.category" class="h-48 w-full object-cover" />
             <div class="p-4 space-y-3">
               <div class="flex items-center justify-between gap-2">
-                <span class="rounded-full bg-gold-50 border border-gold-300 px-3 py-0.5 text-xs font-semibold text-gold-800">
+                <span class="rounded-full bg-cobalt-50 border border-cobalt-200 px-3 py-0.5 text-xs font-bold text-cobalt-700">
                   {{ item.category }}
                 </span>
                 <div class="space-x-1.5">
-                  <button type="button" (click)="openEdit(item)" class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold">Edit</button>
-                  <button type="button" (click)="remove(item._id)" class="rounded-lg bg-red-600 px-2.5 py-1 text-xs font-semibold text-white">Delete</button>
+                  <button type="button" (click)="openEdit(item)" class="rounded-lg border border-slate-200 px-2.5 py-1 text-xs font-semibold hover:bg-paper-100">Edit</button>
+                  <button type="button" (click)="remove(item._id)" class="rounded-lg bg-terracotta-600 px-2.5 py-1 text-xs font-semibold text-white hover:bg-terracotta-700">Delete</button>
                 </div>
               </div>
-              <h3 class="font-bold text-navy-900 text-sm">{{ item.title || 'De Nova Campus Moment' }}</h3>
+              <h3 class="font-bold text-navy-900 text-sm">{{ item.title || 'De Novo Campus Moment' }}</h3>
               @if (item.caption) {
                 <p class="text-xs text-slate-600 line-clamp-2">{{ item.caption }}</p>
               }
@@ -47,23 +48,39 @@ import { GalleryCategory, GalleryItem } from '../../core/models/academy.models';
       </div>
 
       @if (modalOpen()) {
-        <div class="fixed inset-0 z-50 flex items-center justify-center bg-navy-900/60 backdrop-blur-sm p-4">
-          <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl space-y-4">
+        <div class="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/65 backdrop-blur-sm p-4">
+          <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between">
-              <h3 class="text-lg font-bold text-navy-900">{{ editing() ? 'Edit Gallery Photo' : 'Add Gallery Photo' }}</h3>
-              <button type="button" (click)="modalOpen.set(false)" class="text-slate-400 font-bold">&#10005;</button>
+              <h3 class="text-lg font-extrabold text-navy-900">{{ editing() ? 'Edit Gallery Photo' : 'Upload Gallery Photo' }}</h3>
+              <button type="button" (click)="modalOpen.set(false)" class="text-slate-400 hover:text-navy-900 font-bold">&#10005;</button>
             </div>
             @if (error()) {
-              <div class="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-xs text-red-700">{{ error() }}</div>
+              <div class="rounded-lg border border-terracotta-200 bg-terracotta-50 px-3 py-2 text-xs text-terracotta-800">{{ error() }}</div>
             }
             <div class="space-y-3">
               <div>
-                <label class="block text-xs font-semibold text-navy-800 mb-1">Image URL</label>
-                <input [(ngModel)]="form.imageUrl" type="url" class="w-full h-10 rounded-lg border border-slate-200 px-3 text-sm" />
+                <label class="block text-xs font-semibold text-navy-800 mb-1.5">Upload Image (.jpg, .png, .webp, .gif)</label>
+                <label class="flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 bg-paper-50 p-4 text-center cursor-pointer hover:border-cobalt-400 hover:bg-cobalt-50/30 transition-colors">
+                  <input
+                    type="file"
+                    accept=".jpg,.jpeg,.png,.webp,.gif,image/*"
+                    (change)="onImageSelected($event)"
+                    class="hidden"
+                  />
+                  @if (form.imageUrl) {
+                    <img [src]="form.imageUrl" alt="Selected preview" class="h-32 w-full object-cover rounded-xl border border-slate-200" />
+                    <span class="text-xs font-semibold text-cobalt-700">
+                      {{ selectedFileLabel() || 'Image selected — click to replace' }}
+                    </span>
+                  } @else {
+                    <span class="rounded-full bg-cobalt-100 px-3 py-1 text-xs font-bold text-cobalt-700">Choose Image File</span>
+                    <span class="text-[11px] text-slate-500">Supports JPG, PNG, WebP, GIF (max 5 MB)</span>
+                  }
+                </label>
               </div>
               <div>
                 <label class="block text-xs font-semibold text-navy-800 mb-1">Category</label>
-                <select [(ngModel)]="form.category" class="w-full h-10 rounded-lg border border-slate-200 px-3 text-sm">
+                <select [(ngModel)]="form.category" class="w-full h-10 rounded-xl border border-slate-200 px-3 text-sm">
                   @for (cat of categories; track cat) {
                     <option [value]="cat">{{ cat }}</option>
                   }
@@ -71,17 +88,17 @@ import { GalleryCategory, GalleryItem } from '../../core/models/academy.models';
               </div>
               <div>
                 <label class="block text-xs font-semibold text-navy-800 mb-1">Title</label>
-                <input [(ngModel)]="form.title" class="w-full h-10 rounded-lg border border-slate-200 px-3 text-sm" />
+                <input [(ngModel)]="form.title" class="w-full h-10 rounded-xl border border-slate-200 px-3 text-sm" />
               </div>
               <div>
                 <label class="block text-xs font-semibold text-navy-800 mb-1">Caption</label>
-                <input [(ngModel)]="form.caption" class="w-full h-10 rounded-lg border border-slate-200 px-3 text-sm" />
+                <input [(ngModel)]="form.caption" class="w-full h-10 rounded-xl border border-slate-200 px-3 text-sm" />
               </div>
             </div>
             <div class="flex justify-end gap-2 pt-2">
-              <button type="button" (click)="modalOpen.set(false)" class="rounded-lg border border-slate-200 px-4 py-2 text-xs font-semibold">Cancel</button>
-              <button type="button" (click)="save()" [disabled]="saving()" class="rounded-lg bg-gradient-to-r from-gold-500 to-gold-400 px-4 py-2 text-xs font-semibold text-navy-900">
-                {{ saving() ? 'Saving...' : editing() ? 'Update Photo' : 'Add Photo' }}
+              <button type="button" (click)="modalOpen.set(false)" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold">Cancel</button>
+              <button type="button" (click)="save()" [disabled]="saving()" class="rounded-xl bg-cobalt-600 px-4 py-2 text-xs font-bold text-white hover:bg-cobalt-500 disabled:opacity-50">
+                {{ saving() ? 'Uploading...' : editing() ? 'Update Photo' : 'Upload Photo' }}
               </button>
             </div>
           </div>
@@ -98,6 +115,7 @@ export class AdminGalleryComponent implements OnInit {
   readonly editing = signal<GalleryItem | null>(null);
   readonly saving = signal(false);
   readonly error = signal<string | null>(null);
+  readonly selectedFileLabel = signal<string>('');
 
   form = {
     imageUrl: '',
@@ -113,6 +131,7 @@ export class AdminGalleryComponent implements OnInit {
   openCreate() {
     this.editing.set(null);
     this.error.set(null);
+    this.selectedFileLabel.set('');
     this.form = { imageUrl: '', category: 'Events', title: '', caption: '' };
     this.modalOpen.set(true);
   }
@@ -120,6 +139,7 @@ export class AdminGalleryComponent implements OnInit {
   openEdit(item: GalleryItem) {
     this.editing.set(item);
     this.error.set(null);
+    this.selectedFileLabel.set('Current image attached — click to replace');
     this.form = {
       imageUrl: item.imageUrl,
       category: item.category,
@@ -129,8 +149,39 @@ export class AdminGalleryComponent implements OnInit {
     this.modalOpen.set(true);
   }
 
+  async onImageSelected(event: Event) {
+    const input = event.target as HTMLInputElement;
+    const file = input.files?.[0];
+    if (!file) return;
+
+    this.error.set(null);
+    if (!file.type.startsWith('image/')) {
+      this.error.set('Please select a valid image file (.jpg, .png, .webp, .gif).');
+      input.value = '';
+      return;
+    }
+    if (file.size > 5 * 1024 * 1024) {
+      this.error.set('Image size must be 5 MB or smaller.');
+      input.value = '';
+      return;
+    }
+
+    try {
+      const dataUrl = await readFileAsDataUrl(file);
+      this.form.imageUrl = dataUrl;
+      this.selectedFileLabel.set(`${file.name} (${formatFileSize(file.size)}) — click to change`);
+    } catch {
+      this.error.set('Could not read the selected image file.');
+    }
+  }
+
   save() {
     this.error.set(null);
+    if (!this.form.imageUrl) {
+      this.error.set('Please upload an image file before saving.');
+      return;
+    }
+
     this.saving.set(true);
     const current = this.editing();
     const req$ = current

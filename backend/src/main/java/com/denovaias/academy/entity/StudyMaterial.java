@@ -18,7 +18,7 @@ public class StudyMaterial {
     @Column(nullable = false, length = 200)
     private String title;
 
-    @Column(name = "pdf_url", nullable = false, columnDefinition = "TEXT")
+    @Column(name = "pdf_url", nullable = false, columnDefinition = "LONGTEXT")
     private String pdfUrl;
 
     @ManyToOne(fetch = FetchType.EAGER, optional = false)

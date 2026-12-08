@@ -11,12 +11,13 @@ import { Course, User } from '../../core/models/academy.models';
   imports: [RouterLink],
   template: `
     <div class="space-y-8">
-      <div class="rounded-3xl navy-hero-gradient text-white p-7 sm:p-9 shadow-lg flex flex-col md:flex-row md:items-center justify-between gap-6">
-        <div class="space-y-2">
-          <span class="inline-block rounded-full bg-gold-50 px-3 py-0.5 text-xs font-bold text-gold-800">
+      <div class="rounded-3xl navy-hero-gradient text-white p-7 sm:p-9 shadow-xl relative overflow-hidden flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-0 architectural-grid opacity-50"></div>
+        <div class="relative space-y-2.5">
+          <span class="pill-dark">
             Target CSE {{ student()?.targetYear || '2027' }}
           </span>
-          <h2 class="text-2xl sm:text-3xl font-extrabold">
+          <h2 class="text-2xl sm:text-3xl font-extrabold tracking-tight">
             Welcome back, {{ student()?.name || auth.currentUser()?.name }}
           </h2>
           <p class="text-sm text-slate-300 max-w-xl">
@@ -25,44 +26,44 @@ import { Course, User } from '../../core/models/academy.models';
         </div>
         <a
           routerLink="/student/materials"
-          class="shrink-0 rounded-xl bg-gradient-to-r from-gold-500 to-gold-400 px-6 py-3 text-sm font-semibold text-navy-900 shadow-gold"
+          class="relative shrink-0 btn-primary"
         >
           Browse Study Materials &rarr;
         </a>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
-        <div class="rounded-2xl border border-slate-200 bg-white p-6">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">My Enrolled Courses</p>
-          <p class="text-2xl font-extrabold text-navy-900 mt-1">{{ courses().length }}</p>
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">My Enrolled Courses</p>
+          <p class="text-3xl font-extrabold text-navy-900 mt-1 tabular-nums">{{ courses().length }}</p>
         </div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-6">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Available PDF Notes</p>
-          <p class="text-2xl font-extrabold text-navy-900 mt-1">{{ materialsCount() }}</p>
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Available PDF Notes</p>
+          <p class="text-3xl font-extrabold text-cobalt-600 mt-1 tabular-nums">{{ materialsCount() }}</p>
         </div>
-        <div class="rounded-2xl border border-slate-200 bg-white p-6">
-          <p class="text-xs font-semibold uppercase tracking-wider text-slate-500">Active Notices</p>
-          <p class="text-2xl font-extrabold text-navy-900 mt-1">{{ notices.length }}</p>
+        <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-card">
+          <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Active Notices</p>
+          <p class="text-3xl font-extrabold text-teal-600 mt-1 tabular-nums">{{ notices.length }}</p>
         </div>
       </div>
 
       <div class="grid grid-cols-1 lg:grid-cols-12 gap-7">
         <div class="lg:col-span-7 space-y-4">
-          <h3 class="text-xl font-bold text-navy-900">My Courses</h3>
+          <h3 class="text-xl font-extrabold text-navy-900">My Courses</h3>
           <div class="space-y-4">
             @for (course of courses(); track course._id) {
-              <div class="rounded-2xl border border-slate-200 bg-white p-6 space-y-3 hover:border-gold-400 transition-colors">
+              <div class="rounded-2xl border border-slate-200 bg-white p-6 space-y-3 hover:border-cobalt-400 transition-colors shadow-sm">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full bg-gold-50 border border-gold-300 px-3 py-0.5 text-xs font-semibold text-gold-800">
+                  <span class="rounded-full bg-cobalt-50 border border-cobalt-200 px-3 py-0.5 text-xs font-bold text-cobalt-700">
                     {{ course.category || 'UPSC Program' }}
                   </span>
-                  <span class="text-xs font-semibold text-emerald-700">&#10003; Active Access</span>
+                  <span class="text-xs font-bold text-teal-700">&#10003; Active Access</span>
                 </div>
-                <h4 class="text-lg font-bold text-navy-900">{{ course.title }}</h4>
+                <h4 class="text-lg font-extrabold text-navy-900">{{ course.title }}</h4>
                 <p class="text-sm text-slate-600">{{ course.description }}</p>
-                <div class="pt-2 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
+                <div class="pt-3 border-t border-slate-100 flex items-center justify-between text-xs text-slate-500">
                   <span>Duration: {{ course.duration }}</span>
-                  <a routerLink="/student/materials" class="font-bold text-navy-800 hover:text-gold-600">
+                  <a routerLink="/student/materials" class="font-bold text-cobalt-600 hover:text-cobalt-700">
                     Open Materials &rarr;
                   </a>
                 </div>
@@ -72,15 +73,15 @@ import { Course, User } from '../../core/models/academy.models';
         </div>
 
         <div class="lg:col-span-5 space-y-4">
-          <h3 class="text-xl font-bold text-navy-900">Important Notices</h3>
-          <div class="rounded-2xl border border-slate-200 bg-white p-5 divide-y divide-slate-100">
+          <h3 class="text-xl font-extrabold text-navy-900">Important Notices</h3>
+          <div class="rounded-2xl border border-slate-200 bg-white p-5 divide-y divide-slate-100 shadow-sm">
             @for (notice of notices; track notice.id) {
               <div class="py-4 first:pt-1 last:pb-1 space-y-1.5">
                 <div class="flex items-center justify-between gap-2">
-                  <span class="rounded-full bg-navy-50 px-2.5 py-0.5 text-xs font-semibold text-navy-700">
+                  <span class="rounded-full bg-cobalt-50 border border-cobalt-100 px-2.5 py-0.5 text-xs font-bold text-cobalt-700">
                     {{ notice.category }}
                   </span>
-                  <span class="text-xs text-slate-400">{{ notice.date }}</span>
+                  <span class="text-xs text-slate-400 tabular-nums">{{ notice.date }}</span>
                 </div>
                 <h4 class="text-sm font-bold text-navy-900">{{ notice.title }}</h4>
                 <p class="text-xs text-slate-600 leading-relaxed">{{ notice.summary }}</p>
