@@ -13,6 +13,13 @@ export function formatFileSize(bytes: number): string {
   return `${(bytes / (1024 * 1024)).toFixed(2)} MB`;
 }
 
+export function isVideoMediaUrl(url?: string | null): boolean {
+  if (!url) return false;
+  const lower = url.trim().toLowerCase();
+  if (lower.startsWith('data:video/')) return true;
+  return /\.(mp4|webm|ogg|ogv|mov|m4v|avi|mkv)(\?.*)?$/i.test(lower);
+}
+
 export function openPdfResource(pdfUrl: string, title: string, download = false): void {
   if (!pdfUrl) return;
 

@@ -2,7 +2,7 @@ import { Component, OnInit, inject, signal } from '@angular/core';
 import { FormsModule } from '@angular/forms';
 import { ApiService } from '../../core/services/api.service';
 import { GalleryCategory, GalleryItem } from '../../core/models/academy.models';
-import { formatFileSize, readFileAsDataUrl } from '../../core/utils/file.utils';
+import { formatFileSize, isVideoMediaUrl, readFileAsDataUrl } from '../../core/utils/file.utils';
 
 @Component({
   selector: 'app-admin-gallery',
@@ -13,21 +13,36 @@ import { formatFileSize, readFileAsDataUrl } from '../../core/utils/file.utils';
       <div class="flex items-center justify-between gap-4 flex-wrap">
         <div>
           <h2 class="text-2xl font-extrabold text-navy-900 tracking-tight">Gallery Management</h2>
-          <p class="text-sm text-slate-600 mt-1">Upload and curate campus photos across Events, Seminars, Workshops, and Institute Photos.</p>
+          <p class="text-sm text-slate-600 mt-1">Upload and curate campus photos &amp; videos across Events, Seminars, Workshops, and Institute Photos.</p>
         </div>
         <button
           type="button"
           (click)="openCreate()"
           class="btn-primary px-5 py-2.5"
         >
-          + Upload Gallery Photo
+          + Upload Photo / Video
         </button>
       </div>
 
       <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5">
         @for (item of items(); track item._id) {
           <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <img [src]="item.imageUrl" [alt]="item.title || item.category" class="h-48 w-full object-cover" />
+            <div class="relative h-48 w-full bg-navy-950">
+              @if (isVideo(item.imageUrl)) {
+                <video
+                  [src]="item.imageUrl"
+                  controls
+                  playsinline
+                  preload="metadata"
+                  class="h-full w-full object-cover"
+                ></video>
+                <span class="pointer-events-none absolute top-2.5 left-2.5 rounded-full bg-navy-950/80 border border-white/20 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-white">
+                  Video
+                </span>
+              } @else {
+                <img [src]="item.imageUrl" [alt]="item.title || item.category" class="h-full w-full object-cover" />
+              }
+            </div>
             <div class="p-4 space-y-3">
               <div class="flex items-center justify-between gap-2">
                 <span class="rounded-full bg-cobalt-50 border border-cobalt-200 px-3 py-0.5 text-xs font-bold text-cobalt-700">
@@ -51,7 +66,7 @@ import { formatFileSize, readFileAsDataUrl } from '../../core/utils/file.utils';
         <div class="fixed inset-0 z-50 flex items-center justify-center bg-navy-950/65 backdrop-blur-sm p-4">
           <div class="w-full max-w-md rounded-2xl bg-white p-6 shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
             <div class="flex items-center justify-between">
-              <h3 class="text-lg font-extrabold text-navy-900">{{ editing() ? 'Edit Gallery Photo' : 'Upload Gallery Photo' }}</h3>
+              <h3 class="text-lg font-extrabold text-navy-900">{{ editing() ? 'Edit Gallery Media' : 'Upload Photo or Video' }}</h3>
               <button type="button" (click)="modalOpen.set(false)" class="text-slate-400 hover:text-navy-900 font-bold">&#10005;</button>
             </div>
             @if (error()) {
@@ -59,22 +74,31 @@ import { formatFileSize, readFileAsDataUrl } from '../../core/utils/file.utils';
             }
             <div class="space-y-3">
               <div>
-                <label class="block text-xs font-semibold text-navy-800 mb-1.5">Upload Image (.jpg, .png, .webp, .gif)</label>
+                <label class="block text-xs font-semibold text-navy-800 mb-1.5">Upload Image or Video</label>
                 <label class="flex flex-col items-center justify-center gap-2 rounded-2xl border-2 border-dashed border-slate-300 bg-paper-50 p-4 text-center cursor-pointer hover:border-cobalt-400 hover:bg-cobalt-50/30 transition-colors">
                   <input
                     type="file"
-                    accept=".jpg,.jpeg,.png,.webp,.gif,image/*"
-                    (change)="onImageSelected($event)"
+                    accept="image/*,video/*,.jpg,.jpeg,.png,.webp,.gif,.mp4,.webm,.mov,.ogg,.m4v"
+                    (change)="onMediaSelected($event)"
                     class="hidden"
                   />
                   @if (form.imageUrl) {
-                    <img [src]="form.imageUrl" alt="Selected preview" class="h-32 w-full object-cover rounded-xl border border-slate-200" />
+                    @if (isVideo(form.imageUrl)) {
+                      <video
+                        [src]="form.imageUrl"
+                        controls
+                        playsinline
+                        class="h-36 w-full rounded-xl border border-slate-200 bg-navy-950 object-contain"
+                      ></video>
+                    } @else {
+                      <img [src]="form.imageUrl" alt="Selected preview" class="h-32 w-full object-cover rounded-xl border border-slate-200" />
+                    }
                     <span class="text-xs font-semibold text-cobalt-700">
-                      {{ selectedFileLabel() || 'Image selected — click to replace' }}
+                      {{ selectedFileLabel() || 'Media selected — click to replace' }}
                     </span>
                   } @else {
-                    <span class="rounded-full bg-cobalt-100 px-3 py-1 text-xs font-bold text-cobalt-700">Choose Image File</span>
-                    <span class="text-[11px] text-slate-500">Supports JPG, PNG, WebP, GIF (max 5 MB)</span>
+                    <span class="rounded-full bg-cobalt-100 px-3 py-1 text-xs font-bold text-cobalt-700">Choose Image or Video</span>
+                    <span class="text-[11px] text-slate-500">Images: JPG, PNG, WebP, GIF (max 5 MB) &bull; Videos: MP4, WebM, MOV (max 20 MB)</span>
                   }
                 </label>
               </div>
@@ -98,7 +122,7 @@ import { formatFileSize, readFileAsDataUrl } from '../../core/utils/file.utils';
             <div class="flex justify-end gap-2 pt-2">
               <button type="button" (click)="modalOpen.set(false)" class="rounded-xl border border-slate-200 px-4 py-2 text-xs font-semibold">Cancel</button>
               <button type="button" (click)="save()" [disabled]="saving()" class="rounded-xl bg-cobalt-600 px-4 py-2 text-xs font-bold text-white hover:bg-cobalt-500 disabled:opacity-50">
-                {{ saving() ? 'Uploading...' : editing() ? 'Update Photo' : 'Upload Photo' }}
+                {{ saving() ? 'Uploading...' : editing() ? 'Update Media' : 'Upload Media' }}
               </button>
             </div>
           </div>
@@ -124,6 +148,8 @@ export class AdminGalleryComponent implements OnInit {
     caption: '',
   };
 
+  isVideo = isVideoMediaUrl;
+
   ngOnInit() {
     this.api.getGallery(false).subscribe({ next: (items) => this.items.set(items), error: () => {} });
   }
@@ -139,7 +165,11 @@ export class AdminGalleryComponent implements OnInit {
   openEdit(item: GalleryItem) {
     this.editing.set(item);
     this.error.set(null);
-    this.selectedFileLabel.set('Current image attached — click to replace');
+    this.selectedFileLabel.set(
+      this.isVideo(item.imageUrl)
+        ? 'Current video attached — click to replace'
+        : 'Current image attached — click to replace'
+    );
     this.form = {
       imageUrl: item.imageUrl,
       category: item.category,
@@ -149,19 +179,30 @@ export class AdminGalleryComponent implements OnInit {
     this.modalOpen.set(true);
   }
 
-  async onImageSelected(event: Event) {
+  async onMediaSelected(event: Event) {
     const input = event.target as HTMLInputElement;
     const file = input.files?.[0];
     if (!file) return;
 
     this.error.set(null);
-    if (!file.type.startsWith('image/')) {
-      this.error.set('Please select a valid image file (.jpg, .png, .webp, .gif).');
+    const isImg = file.type.startsWith('image/');
+    const isVid =
+      file.type.startsWith('video/') ||
+      /\.(mp4|webm|ogg|ogv|mov|m4v|avi|mkv)$/i.test(file.name);
+
+    if (!isImg && !isVid) {
+      this.error.set('Please select a valid image (.jpg, .png, .webp) or video (.mp4, .webm, .mov) file.');
       input.value = '';
       return;
     }
-    if (file.size > 5 * 1024 * 1024) {
-      this.error.set('Image size must be 5 MB or smaller.');
+
+    const maxBytes = isVid ? 20 * 1024 * 1024 : 5 * 1024 * 1024;
+    if (file.size > maxBytes) {
+      this.error.set(
+        isVid
+          ? 'Video file size must be 20 MB or smaller.'
+          : 'Image size must be 5 MB or smaller.'
+      );
       input.value = '';
       return;
     }
@@ -171,14 +212,14 @@ export class AdminGalleryComponent implements OnInit {
       this.form.imageUrl = dataUrl;
       this.selectedFileLabel.set(`${file.name} (${formatFileSize(file.size)}) — click to change`);
     } catch {
-      this.error.set('Could not read the selected image file.');
+      this.error.set('Could not read the selected media file.');
     }
   }
 
   save() {
     this.error.set(null);
     if (!this.form.imageUrl) {
-      this.error.set('Please upload an image file before saving.');
+      this.error.set('Please upload an image or video file before saving.');
       return;
     }
 
@@ -206,7 +247,7 @@ export class AdminGalleryComponent implements OnInit {
   }
 
   remove(id: string) {
-    if (!confirm('Remove this gallery photo?')) return;
+    if (!confirm('Remove this gallery item?')) return;
     this.api.deleteGalleryItem(id).subscribe({
       next: () => this.items.update((list) => list.filter((i) => i._id !== id)),
     });

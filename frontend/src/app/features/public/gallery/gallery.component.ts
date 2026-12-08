@@ -2,6 +2,7 @@ import { Component, OnInit, computed, inject, signal } from '@angular/core';
 import { ApiService } from '../../../core/services/api.service';
 import { SeoService } from '../../../core/services/seo.service';
 import { GalleryCategory, GalleryItem } from '../../../core/models/academy.models';
+import { isVideoMediaUrl } from '../../../core/utils/file.utils';
 
 @Component({
   selector: 'app-gallery',
@@ -46,12 +47,25 @@ import { GalleryCategory, GalleryItem } from '../../../core/models/academy.model
                 (click)="activeItem.set(item)"
                 class="group relative cursor-pointer overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-card hover:shadow-xl hover:border-cobalt-400/70 transition-all"
               >
-                <div class="relative h-64 w-full overflow-hidden">
-                  <img
-                    [src]="item.imageUrl"
-                    [alt]="item.title || item.category"
-                    class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
-                  />
+                <div class="relative h-64 w-full overflow-hidden bg-navy-950">
+                  @if (isVideo(item.imageUrl)) {
+                    <video
+                      [src]="item.imageUrl"
+                      muted
+                      playsinline
+                      preload="metadata"
+                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    ></video>
+                    <span class="absolute top-3.5 right-3.5 z-10 inline-flex h-9 w-9 items-center justify-center rounded-full bg-cobalt-600/90 text-white shadow-lg">
+                      &#9654;
+                    </span>
+                  } @else {
+                    <img
+                      [src]="item.imageUrl"
+                      [alt]="item.title || item.category"
+                      class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                    />
+                  }
                   <div class="absolute inset-0 bg-gradient-to-t from-navy-950/90 via-navy-900/20 to-transparent"></div>
                   <div class="absolute bottom-4 left-4 right-4 space-y-1.5">
                     <span class="inline-block rounded-full bg-white/15 backdrop-blur-md border border-white/25 px-3 py-0.5 text-xs font-semibold text-white">
@@ -96,11 +110,21 @@ import { GalleryCategory, GalleryItem } from '../../../core/models/academy.model
                 &#10005;
               </button>
             </div>
-            <img
-              [src]="preview.imageUrl"
-              [alt]="preview.title || preview.category"
-              class="w-full max-h-[460px] object-cover rounded-xl"
-            />
+            @if (isVideo(preview.imageUrl)) {
+              <video
+                [src]="preview.imageUrl"
+                controls
+                autoplay
+                playsinline
+                class="w-full max-h-[460px] rounded-xl bg-navy-950"
+              ></video>
+            } @else {
+              <img
+                [src]="preview.imageUrl"
+                [alt]="preview.title || preview.category"
+                class="w-full max-h-[460px] object-cover rounded-xl"
+              />
+            }
           </div>
         </div>
       }
@@ -121,6 +145,7 @@ export class GalleryComponent implements OnInit {
   readonly items = signal<GalleryItem[]>([]);
   readonly selectedCategory = signal<'All' | GalleryCategory>('All');
   readonly activeItem = signal<GalleryItem | null>(null);
+  isVideo = isVideoMediaUrl;
 
   readonly filtered = computed(() => {
     const cat = this.selectedCategory();
