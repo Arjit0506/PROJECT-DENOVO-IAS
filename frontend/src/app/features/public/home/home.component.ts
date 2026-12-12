@@ -222,29 +222,21 @@ import { ContactFormComponent } from '../../../shared/components/contact-form.co
           </a>
         </div>
 
-        <div class="grid grid-cols-1 lg:grid-cols-12 gap-7 items-stretch">
-          <div class="lg:col-span-5">
-            <app-faculty-card [member]="directorFaculty" />
-          </div>
-          <div class="lg:col-span-7 grid grid-cols-1 sm:grid-cols-2 gap-5">
-            <div class="group rounded-2xl overflow-hidden border border-slate-200/90 bg-white shadow-card flex flex-col hover:border-cobalt-300 transition-colors">
-              <div class="overflow-hidden h-72">
-                <img src="/images/classroom.jpg" alt="De Novo IAS Classroom" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
-              </div>
-              <div class="p-5 flex-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-cobalt-600">Old Rajender Nagar</span>
-                <h3 class="font-extrabold text-navy-900 mt-1">Focused Lecture Classroom</h3>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Small-batch setting built for concept clarity and interactive PYQ discussions.</p>
-              </div>
+        <div class="grid grid-cols-1 lg:grid-cols-2 gap-7 items-stretch">
+          <app-faculty-card [member]="directorFaculty" />
+          <div class="group rounded-2xl overflow-hidden border border-slate-200/90 bg-white shadow-card flex flex-col hover:border-cobalt-400/70 hover:shadow-xl transition-all duration-300 hover:-translate-y-1">
+            <div class="overflow-hidden h-64 bg-navy-900">
+              <img src="/images/classroom.jpg" alt="De Novo IAS Classroom" class="h-full w-full object-cover object-[center_45%] transition-transform duration-500 group-hover:scale-105" />
             </div>
-            <div class="group rounded-2xl overflow-hidden border border-slate-200/90 bg-white shadow-card flex flex-col hover:border-cobalt-300 transition-colors">
-              <div class="overflow-hidden h-72">
-                <img src="/images/mentorship-room.jpg" alt="1-to-1 Mentorship Room" class="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105" />
+            <div class="p-6 flex-1 flex flex-col justify-between space-y-3">
+              <div>
+                <span class="text-[11px] font-bold uppercase tracking-wider text-cobalt-600">Old Rajender Nagar</span>
+                <h3 class="text-lg font-extrabold text-navy-900 mt-1">Focused Lecture Classroom</h3>
+                <p class="text-sm text-slate-600 mt-2 leading-relaxed">Small-batch interactive classroom led by Director Liyakat Ali Ansari, built for conceptual clarity, Mains-cum-Prelims integration, and structured PYQ discussions.</p>
               </div>
-              <div class="p-5 flex-1">
-                <span class="text-[11px] font-bold uppercase tracking-wider text-teal-600">Personalised Guidance</span>
-                <h3 class="font-extrabold text-navy-900 mt-1">1-to-1 Mentorship Cabin</h3>
-                <p class="text-xs text-slate-600 mt-1 leading-relaxed">Dedicated space for individual answer evaluation, strategy review, and doubt clearing.</p>
+              <div class="pt-3 border-t border-slate-100 text-xs text-slate-600 flex items-center justify-between gap-2">
+                <span class="font-bold text-navy-900">77, FF, Old Rajender Nagar Market</span>
+                <a routerLink="/gallery" class="font-bold text-cobalt-600 hover:text-cobalt-700">View Gallery &rarr;</a>
               </div>
             </div>
           </div>
